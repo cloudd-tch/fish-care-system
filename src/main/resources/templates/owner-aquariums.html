@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My aquariums</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="nav">
+    <b>Fish Care</b>
+    <a th:href="@{/owner}">My aquariums</a>
+    <a th:href="@{/owner/aquarists}">Aquarists</a>
+    <a th:href="@{/owner/notifications}">Notifications</a>
+    <span class="right">
+        <span th:text="${session.userName}">Name</span>
+        <form class="inline" th:action="@{/logout}" method="post"><button type="submit">Logout</button></form>
+    </span>
+</div>
+
+<div class="content">
+    <h2>My aquariums</h2>
+
+    <p class="notice" th:if="${unreadCount > 0}">
+        You have <b th:text="${unreadCount}">0</b> unread notification(s).
+        <a th:href="@{/owner/notifications}">Open</a>
+    </p>
+
+    <p><a class="button" th:href="@{/owner/aquariums/new}">Add new aquarium</a></p>
+
+    <p th:if="${#lists.isEmpty(aquariums)}">You have no aquariums yet.</p>
+
+    <table th:if="${!#lists.isEmpty(aquariums)}">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Size</th>
+            <th>Salinity</th>
+            <th>Pollution</th>
+            <th>Fish</th>
+            <th>Cleanliness</th>
+            <th>Feeding</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="a : ${aquariums}">
+            <td th:text="${a.name}">Tank</td>
+            <td th:text="${a.size}">MEDIUM</td>
+            <td th:text="${a.salinity}">0.0</td>
+            <td th:text="${#numbers.formatDecimal(a.pollution, 1, 0)} + '%'">0%</td>
+            <td th:text="${a.fishList.size()} + ' / ' + ${a.size.maxFishNum}">2 / 7</td>
+            <td th:text="${a.cleanlinessStatus}">CLEAN</td>
+            <td th:text="${a.isHungry(now)} ? 'Hungry' : 'OK'">OK</td>
+            <td><a th:href="@{/owner/aquariums/{id}(id=${a.id})}">Open</a></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

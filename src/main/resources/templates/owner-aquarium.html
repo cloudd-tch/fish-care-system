@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Aquarium</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="nav">
+    <b>Fish Care</b>
+    <a th:href="@{/owner}">My aquariums</a>
+    <a th:href="@{/owner/aquarists}">Aquarists</a>
+    <a th:href="@{/owner/notifications}">Notifications</a>
+    <span class="right">
+        <span th:text="${session.userName}">Name</span>
+        <form class="inline" th:action="@{/logout}" method="post"><button type="submit">Logout</button></form>
+    </span>
+</div>
+
+<div class="content">
+    <h2 th:text="${aquarium.name}">Aquarium</h2>
+
+    <div class="card">
+        <p>Size: <b th:text="${aquarium.size}">MEDIUM</b> (max <span th:text="${aquarium.size.maxFishNum}">7</span> fish)</p>
+        <p>Salinity: <b th:text="${aquarium.salinity}">0.0</b></p>
+        <p>Pollution: <b th:text="${#numbers.formatDecimal(aquarium.pollution, 1, 0)} + '%'">0%</b>
+            (<span th:text="${aquarium.cleanlinessStatus}">CLEAN</span>)</p>
+        <p>Feeding: <b th:text="${aquarium.isHungry(now)} ? 'Hungry, needs feeding' : 'OK'">OK</b></p>
+        <p>Feed every: <b th:text="${aquarium.feedingIntervalHours} + ' h'">12 h</b></p>
+        <p>Daily food for all fish: <b th:text="${#numbers.formatDecimal(aquarium.calculateDailyFood(), 1, 1)} + ' g'">0 g</b></p>
+        <p>Breeding pair: <b th:text="${aquarium.hasBreedingPair()} ? 'Yes' : 'No'">No</b></p>
+        <p>Eggs / fry check: <b th:text="${aquarium.getSpawnStatus(today)}">NONE</b></p>
+    </div>
+
+    <div class="tank" th:classappend="'tank-' + ${aquarium.cleanlinessStatus}">
+        <span class="empty" th:if="${#lists.isEmpty(aquarium.fishList)}">Empty aquarium</span>
+        <div class="fish-box" th:each="f : ${aquarium.fishList}">
+            <span class="fish" th:classappend="'fish-' + ${f.species}"
+                  th:style="${f.color != null and #strings.length(f.color) == 7 and f.color.startsWith('#')} ? ('--fish-color:' + ${f.color}) : ''"></span>
+            <div class="fish-name" th:text="${f.name}">Goldie</div>
+        </div>
+    </div>
+
+    <h3>Fish</h3>
+    <p><a class="button" th:href="@{/fish/new(aquariumId=${aquarium.id})}">Add fish</a></p>
+
+    <p th:if="${#lists.isEmpty(aquarium.fishList)}">There are no fish in this aquarium yet.</p>
+
+    <table th:if="${!#lists.isEmpty(aquarium.fishList)}">
+        <thead>
+        <tr>
+            <th>Name</th><th>Species</th><th>Sex</th><th>Age</th><th>Stage</th>
+            <th>Length (cm)</th><th>Weight (g)</th><th>Food / day</th><th>Color</th><th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="f : ${aquarium.fishList}">
+            <td th:text="${f.name}">Goldie</td>
+            <td th:text="${f.species}">GOLDFISH</td>
+            <td th:text="${f.sex}">MALE</td>
+            <td th:text="${f.age}">3.0</td>
+            <td th:text="${f.tooOld} ? 'Old' : (${f.mature} ? 'Adult' : 'Juvenile')">Adult</td>
+            <td th:text="${f.length}">12.0</td>
+            <td th:text="${f.weight}">150.0</td>
+            <td th:text="${#numbers.formatDecimal(f.calculateDailyFood(), 1, 2)} + ' g'">0 g</td>
+            <td th:text="${f.color}">orange</td>
+            <td>
+                <a th:href="@{/fish/edit/{id}(id=${f.id})}">Edit</a>
+                <form class="inline" th:action="@{/fish/delete/{id}(id=${f.id})}" method="post"
+                      onsubmit="return confirm('Delete this fish?')">
+                    <button class="danger" type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h3>Aquarists of this aquarium</h3>
+
+    <p th:if="${#lists.isEmpty(assignedAquarists)}">No aquarist is assigned yet.</p>
+    <ul th:if="${!#lists.isEmpty(assignedAquarists)}">
+        <li th:each="u : ${assignedAquarists}">
+            <span th:text="${u.name} + ' (' + ${u.username} + ')'">Alex</span>
+            <form class="inline" th:action="@{/owner/aquariums/{id}/unassign(id=${aquarium.id})}" method="post">
+                <input type="hidden" name="aquaristId" th:value="${u.id}">
+                <button class="danger" type="submit">Unassign</button>
+            </form>
+        </li>
+    </ul>
+
+    <form th:action="@{/owner/aquariums/{id}/assign(id=${aquarium.id})}" method="post">
+        <label>Assign an aquarist:</label>
+        <select name="aquaristId">
+            <option th:each="u : ${allAquarists}" th:value="${u.id}" th:text="${u.name} + ' (' + ${u.username} + ')'">Alex</option>
+        </select>
+        <button type="submit">Assign</button>
+    </form>
+
+    <h3>Danger zone</h3>
+    <form th:action="@{/owner/aquariums/{id}/delete(id=${aquarium.id})}" method="post"
+          onsubmit="return confirm('Delete this aquarium with all its fish?')">
+        <button class="danger" type="submit">Delete aquarium</button>
+    </form>
+
+    <p><a th:href="@{/owner}">Back to my aquariums</a></p>
+</div>
+</body>
+</html>

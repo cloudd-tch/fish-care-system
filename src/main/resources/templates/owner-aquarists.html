@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Aquarists</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="nav">
+    <b>Fish Care</b>
+    <a th:href="@{/owner}">My aquariums</a>
+    <a th:href="@{/owner/aquarists}">Aquarists</a>
+    <a th:href="@{/owner/notifications}">Notifications</a>
+    <span class="right">
+        <span th:text="${session.userName}">Name</span>
+        <form class="inline" th:action="@{/logout}" method="post"><button type="submit">Logout</button></form>
+    </span>
+</div>
+
+<div class="content">
+    <h2>Aquarists</h2>
+
+    <p th:if="${#lists.isEmpty(aquarists)}">There are no aquarists yet.</p>
+
+    <table th:if="${!#lists.isEmpty(aquarists)}">
+        <thead>
+        <tr><th>ID</th><th>Name</th><th>Username</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${aquarists}">
+            <td th:text="${u.id}">1</td>
+            <td th:text="${u.name}">Alex</td>
+            <td th:text="${u.username}">alex</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

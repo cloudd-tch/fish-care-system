@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit fish</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="nav">
+    <b>Fish Care</b>
+    <a th:href="${session.role == 'OWNER'} ? @{/owner} : @{/aquarist}">Home</a>
+    <span class="right">
+        <span th:text="${session.userName}">Name</span>
+        <form class="inline" th:action="@{/logout}" method="post"><button type="submit">Logout</button></form>
+    </span>
+</div>
+
+<div class="content">
+    <h2>Edit fish</h2>
+    <p>Species: <b th:text="${fish.species}">GOLDFISH</b>, sex: <b th:text="${fish.sex}">MALE</b>
+        (species and sex cannot be changed)</p>
+    <p>Allowed for this species: length
+        <span th:text="${fish.species.minLength} + ' - ' + ${fish.species.maxLength}">5 - 25</span> cm,
+        weight <span th:text="${fish.species.minWeight} + ' - ' + ${fish.species.maxWeight}">20 - 300</span> g</p>
+
+    <form th:action="@{/fish/update/{id}(id=${fish.id})}" method="post">
+        <p>
+            <label>Name</label><br>
+            <input type="text" name="name" th:value="${fish.name}" required>
+        </p>
+        <p>
+            <label>Color</label><br>
+            <input type="color" name="color" th:value="${fish.color}">
+        </p>
+        <p>
+            <label>Age (years)</label><br>
+            <input type="number" step="0.1" min="0" name="age" th:value="${fish.age}" required>
+        </p>
+        <p>
+            <label>Length (cm)</label><br>
+            <input type="number" step="0.1" min="0" name="length" th:value="${fish.length}" required>
+        </p>
+        <p>
+            <label>Weight (g)</label><br>
+            <input type="number" step="0.1" min="0" name="weight" th:value="${fish.weight}" required>
+        </p>
+        <button type="submit">Update fish</button>
+        <a th:href="${session.role == 'OWNER'} ? @{/owner/aquariums/{id}(id=${fish.aquariumId})} : @{/aquarist/aquariums/{id}(id=${fish.aquariumId})}">Cancel</a>
+    </form>
+</div>
+</body>
+</html>

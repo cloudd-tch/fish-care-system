@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
+
+:root {
+    --text: #5a4a46;
+    --text-soft: #8c7d78;
+    --line: #b9aba6;
+    --line-soft: #e3d9d6;
+    --mint: #dcefea;
+    --mint-dark: #bfe0d8;
+    --yellow: #f8f0cc;
+    --blue: #e4eefa;
+    --lavender: #e3e8fb;
+    --pink: #fdeeee;
+    --pink-dark: #f6d3d3;
+    --teal: #3f8f94;
+    --danger: #b3504f;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Outfit", "Google Sans", "Product Sans", "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(180deg, #d9efec 0, #f4fafa 280px, #fbfefe 100%) fixed;
+}
+
+/* bubbles*/
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle, rgba(215,240,244,0.35) 0 64%, rgba(140,205,215,0.6) 66% 70%, transparent 72%) 4% 18% / 70px 70px no-repeat,
+        radial-gradient(circle, rgba(215,240,244,0.35) 0 64%, rgba(140,205,215,0.6) 66% 70%, transparent 72%) 93% 12% / 48px 48px no-repeat,
+        radial-gradient(circle, rgba(215,240,244,0.35) 0 64%, rgba(140,205,215,0.6) 66% 70%, transparent 72%) 90% 55% / 90px 90px no-repeat,
+        radial-gradient(circle, rgba(215,240,244,0.35) 0 64%, rgba(140,205,215,0.6) 66% 70%, transparent 72%) 6% 62% / 40px 40px no-repeat,
+        radial-gradient(circle, rgba(215,240,244,0.35) 0 64%, rgba(140,205,215,0.6) 66% 70%, transparent 72%) 95% 90% / 56px 56px no-repeat,
+        radial-gradient(circle, rgba(215,240,244,0.35) 0 64%, rgba(140,205,215,0.6) 66% 70%, transparent 72%) 12% 92% / 76px 76px no-repeat,
+        radial-gradient(circle, rgba(215,240,244,0.35) 0 64%, rgba(140,205,215,0.6) 66% 70%, transparent 72%) 55% 4% / 30px 30px no-repeat;
+}
+
+/* top menu*/
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    background: rgba(255, 255, 255, 0.65);
+    border-bottom: 1px solid var(--line-soft);
+}
+.nav b { margin-right: 14px; font-weight: 600; letter-spacing: 0.3px; }
+.nav b::before { content: "○ "; color: var(--teal); }
+.nav a { color: var(--text); padding: 5px 14px; border-radius: 999px; }
+.nav a:hover { background: var(--mint); text-decoration: none; }
+.nav .right { margin-left: auto; display: flex; align-items: center; gap: 10px; color: var(--text-soft); }
+
+/*window*/
+.content, .box {
+    position: relative;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+}
+.content { width: calc(100% - 40px); max-width: 1000px; margin: 28px auto; padding: 0 28px 28px; box-sizing: border-box; }
+.box { max-width: 380px; margin: 70px auto; padding: 0 24px 24px; }
+
+/*title bar */
+.content::before, .box::before {
+    content: "fish-care.exe";
+    display: block;
+    height: 34px;
+    line-height: 34px;
+    margin: 0 -28px 22px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-soft);
+    border-bottom: 1px solid var(--line);
+    background:
+        radial-gradient(circle, var(--text) 0 6px, transparent 7px) 16px 50% / 14px 14px no-repeat,
+        radial-gradient(circle, #fff 0 4px, var(--line) 5px 6px, transparent 7px) 38px 50% / 14px 14px no-repeat,
+        radial-gradient(circle, var(--pink-dark) 0 4px, var(--line) 5px 6px, transparent 7px) 60px 50% / 14px 14px no-repeat,
+        #f1efee;
+}
+.box::before { margin: 0 -24px 20px; }
+
+
+h2 {
+    display: inline-block;
+    margin: 0 0 18px;
+    padding: 3px 14px;
+    background: var(--yellow);
+    border-radius: 8px;
+    font-size: 22px;
+    font-weight: 500;
+}
+h3 { margin: 22px 0 10px; font-weight: 500; }
+h3::before { content: "○ "; color: var(--teal); }
+
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: white;
+    margin-bottom: 20px;
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    overflow: hidden;
+}
+th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line-soft); }
+th { background: var(--mint); font-weight: 500; font-size: 14px; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #fffdf0; }
+
+button, .button {
+    display: inline-block;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--lavender);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 16px;
+    cursor: pointer;
+    text-decoration: none;
+}
+button:hover, .button:hover { background: #d3dbf7; text-decoration: none; }
+button.danger { background: var(--pink-dark); }
+button.danger:hover { background: #f0bcbc; }
+form.inline { display: inline; }
+
+label { font-size: 13px; color: var(--text-soft); }
+input, select {
+    font: inherit;
+    color: var(--text);
+    background: var(--pink);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 7px 10px;
+    margin-top: 4px;
+}
+input:focus, select:focus { outline: 2px solid var(--mint-dark); }
+.box input { width: 100%; box-sizing: border-box; }
+
+.error { color: var(--danger); font-weight: 500; }
+.notice { background: var(--yellow); border: 1px solid #ebdfae; border-radius: 12px; padding: 9px 14px; }
+.unread { font-weight: 600; background: #fff7d6; }
+.card { background: var(--blue); border: 1px solid #d3e3f3; border-radius: 14px; padding: 6px 18px; margin-bottom: 20px; }
+.card p { margin: 10px 0; }
+
+/* aquarium picture and pixel fish */
+.tank {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 18px;
+    min-height: 120px;
+    padding: 22px 18px 12px;
+    margin-bottom: 20px;
+    background: linear-gradient(180deg, #e8f6f9, #cfe9ef);
+    border: 1px solid var(--line);
+    border-bottom: 10px solid #efe3c4;
+    border-radius: 14px;
+}
+.tank-NEEDS_CLEANING { background: linear-gradient(180deg, #eef3dc, #d9e5b8); }   /* water gets greenish */
+.tank-CRITICAL { background: linear-gradient(180deg, #e3e6c3, #c3ca94); }
+.tank .empty { align-self: center; color: var(--text-soft); }
+
+.fish-box { text-align: center; }
+.fish-name { margin-top: 2px; font-size: 13px; color: var(--text-soft); }
+
+
+/*fish*/
+.fish { position: relative; display: inline-block; width: 80px; height: 56px; }
+.fish::before, .fish::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+.fish::before {
+    background: var(--fish-color, #ff9a3d);
+    -webkit-mask: var(--fish-body) center / contain no-repeat;
+    mask: var(--fish-body) center / contain no-repeat;
+}
+.fish::after { background: var(--fish-detail) center / contain no-repeat; }
+
+
+.fish-GOLDFISH  { --fish-color: #ff9a3d; --fish-body: url(/img/fish/goldfish-body.svg);   --fish-detail: url(/img/fish/goldfish-detail.svg); }
+.fish-GUPPY     { --fish-color: #6fb7d9; --fish-body: url(/img/fish/guppy-body.svg);      --fish-detail: url(/img/fish/guppy-detail.svg); }
+.fish-ANGELFISH { --fish-color: #d9d2c0; --fish-body: url(/img/fish/angelfish-body.svg);  --fish-detail: url(/img/fish/angelfish-detail.svg); }
+.fish-CLOWNFISH { --fish-color: #ff7a2f; --fish-body: url(/img/fish/clownfish-body.svg);  --fish-detail: url(/img/fish/clownfish-detail.svg); }
+.fish-BLUE_TANG { --fish-color: #3f7fd9; --fish-body: url(/img/fish/blue-tang-body.svg);  --fish-detail: url(/img/fish/blue-tang-detail.svg); }

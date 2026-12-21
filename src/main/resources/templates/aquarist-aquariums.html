@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My aquariums</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="nav">
+    <b>Fish Care</b>
+    <a th:href="@{/aquarist}">Aquariums to take care of</a>
+    <span class="right">
+        <span th:text="${session.userName}">Name</span>
+        <form class="inline" th:action="@{/logout}" method="post"><button type="submit">Logout</button></form>
+    </span>
+</div>
+
+<div class="content">
+    <h2>Aquariums to take care of</h2>
+
+    <p th:if="${#lists.isEmpty(aquariums)}">No aquariums are assigned to you yet.</p>
+
+    <table th:if="${!#lists.isEmpty(aquariums)}">
+        <thead>
+        <tr>
+            <th>Name</th><th>Size</th><th>Salinity</th><th>Pollution</th>
+            <th>Cleanliness</th><th>Feeding</th><th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="a : ${aquariums}">
+            <td th:text="${a.name}">Tank</td>
+            <td th:text="${a.size}">MEDIUM</td>
+            <td th:text="${a.salinity}">0.0</td>
+            <td th:text="${#numbers.formatDecimal(a.pollution, 1, 0)} + '%'">0%</td>
+            <td th:text="${a.cleanlinessStatus}">CLEAN</td>
+            <td th:text="${a.isHungry(now)} ? 'Hungry' : 'OK'">OK</td>
+            <td><a th:href="@{/aquarist/aquariums/{id}(id=${a.id})}">Open</a></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

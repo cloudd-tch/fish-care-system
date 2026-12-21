@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Notifications</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="nav">
+    <b>Fish Care</b>
+    <a th:href="@{/owner}">My aquariums</a>
+    <a th:href="@{/owner/aquarists}">Aquarists</a>
+    <a th:href="@{/owner/notifications}">Notifications</a>
+    <span class="right">
+        <span th:text="${session.userName}">Name</span>
+        <form class="inline" th:action="@{/logout}" method="post"><button type="submit">Logout</button></form>
+    </span>
+</div>
+
+<div class="content">
+    <h2>Notifications</h2>
+
+    <form th:action="@{/owner/notifications/read-all}" method="post">
+        <button type="submit">Mark all as read</button>
+    </form>
+    <br>
+
+    <p th:if="${#lists.isEmpty(notifications)}">No notifications yet.</p>
+
+    <table th:if="${!#lists.isEmpty(notifications)}">
+        <thead>
+        <tr><th>Message</th><th>Date</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="n : ${notifications}" th:class="${n.read} ? '' : 'unread'">
+            <td th:text="${n.message}">Alex fed aquarium</td>
+            <td th:text="${n.createdAt}">2026-12-20T10:00</td>
+            <td>
+                <form th:if="${!n.read}" class="inline"
+                      th:action="@{/owner/notifications/read/{id}(id=${n.id})}" method="post">
+                    <button type="submit">Mark as read</button>
+                </form>
+                <span th:if="${n.read}">read</span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

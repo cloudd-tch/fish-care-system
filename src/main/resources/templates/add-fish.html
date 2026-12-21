@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add fish</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="nav">
+    <b>Fish Care</b>
+    <a th:href="${session.role == 'OWNER'} ? @{/owner} : @{/aquarist}">Home</a>
+    <span class="right">
+        <span th:text="${session.userName}">Name</span>
+        <form class="inline" th:action="@{/logout}" method="post"><button type="submit">Logout</button></form>
+    </span>
+</div>
+
+<div class="content">
+    <h2>Add fish to <span th:text="${aquarium.name}">Aquarium</span></h2>
+
+    <form th:action="@{/fish/save(aquariumId=${aquarium.id})}" th:object="${fish}" method="post">
+        <p>
+            <label>Name</label><br>
+            <input type="text" th:field="*{name}" required>
+        </p>
+        <p>
+            <label>Species</label><br>
+            <select th:field="*{species}">
+                <option th:each="s : ${speciesList}" th:value="${s}" th:text="${s}">GOLDFISH</option>
+            </select>
+        </p>
+        <p>
+            <label>Sex</label><br>
+            <select th:field="*{sex}">
+                <option th:each="x : ${sexList}" th:value="${x}" th:text="${x}">MALE</option>
+            </select>
+        </p>
+        <p>
+            <label>Age (years)</label><br>
+            <input type="number" step="0.1" min="0" th:field="*{age}" required>
+        </p>
+        <p>
+            <label>Length (cm)</label><br>
+            <input type="number" step="0.1" min="0" th:field="*{length}" required>
+        </p>
+        <p>
+            <label>Weight (g)</label><br>
+            <input type="number" step="0.1" min="0" th:field="*{weight}" required>
+        </p>
+        <p>
+            <label>Color of the fish</label><br>
+            <input type="color" name="color" value="#ff9a3d">
+        </p>
+        <button type="submit">Save fish</button>
+        <a th:href="${session.role == 'OWNER'} ? @{/owner/aquariums/{id}(id=${aquarium.id})} : @{/aquarist/aquariums/{id}(id=${aquarium.id})}">Cancel</a>
+    </form>
+
+    <h3>Recommended values for each species</h3>
+    <table>
+        <thead>
+        <tr><th>Species</th><th>Length (cm)</th><th>Weight (g)</th><th>Salinity</th><th>Predator</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="s : ${speciesList}">
+            <td th:text="${s}">GOLDFISH</td>
+            <td th:text="${s.minLength} + ' - ' + ${s.maxLength}">5 - 25</td>
+            <td th:text="${s.minWeight} + ' - ' + ${s.maxWeight}">20 - 300</td>
+            <td th:text="${s.minSalinity} + ' - ' + ${s.maxSalinity}">0 - 0.5</td>
+            <td th:text="${s.predator} ? 'yes' : 'no'">no</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

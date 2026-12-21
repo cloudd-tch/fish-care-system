@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="box">
+    <h2>Fish Care: Login</h2>
+
+    <p class="error" th:if="${error}" th:text="${error}">Error</p>
+
+    <form th:action="@{/login}" method="post">
+        <p>
+            <label>Username</label><br>
+            <input type="text" name="username" required>
+        </p>
+        <p>
+            <label>Password</label><br>
+            <input type="password" name="password" required>
+        </p>
+        <button type="submit">Login</button>
+    </form>
+
+    <p><a th:href="@{/register}">Create an account</a></p>
+</div>
+</body>
+</html>
